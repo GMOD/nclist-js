@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 
 import NCListStore from '../src/index.ts'
 import LazyArray from '../src/lazy_array.ts'
+import { readJSON } from '../src/util.ts'
 
 const encode = (json: unknown) => new TextEncoder().encode(JSON.stringify(json))
 
@@ -89,6 +90,24 @@ describe('feature densities counted from the features', () => {
 test('a failed read of a file with 404 in its name is an error', async () => {
   const store = makeStore({})
   await expect(store.getDataRoot('chr404')).rejects.toThrow('HTTP 500')
+})
+
+test('a failed read whose resolved URL has a 404 in it is an error', async () => {
+  await expect(
+    readJSON('../a b/t.json', async () => {
+      throw new Error('HTTP 500 fetching https://x.org/build404/a%20b/t.json')
+    }),
+  ).rejects.toThrow('HTTP 500')
+})
+
+test.each([
+  ['a fetch Response', new Response(null, { status: 404 })],
+  ['a bare code', { code: 'ENOENT' }],
+  ['a message', new Error('HTTP 404 fetching https://x.org/t.json')],
+])('a missing file reported by %s reads as empty', async (_name, error) => {
+  await expect(
+    readJSON('t.json', () => Promise.reject(error), { defaultContent: [] }),
+  ).resolves.toEqual([])
 })
 // vitest fails the run on an unhandled rejection
 const settle = () => new Promise(resolve => setTimeout(resolve, 20))
