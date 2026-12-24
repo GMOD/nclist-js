@@ -161,13 +161,13 @@ class ArrayRepr {
   }
 
   /**
-   * Returns fast pre-compiled getter and setter functions for use with
+   * Returns fast pre-compiled getter functions for use with
    * Arrays that use this representation.
-   * When the returned <code>get</code> and <code>set</code> functions are
+   * When the returned <code>get</code> and <code>tags</code> functions are
    * added as methods to an Array that contains data in this
    * representation, they provide fast access by name to the data.
    *
-   * @returns {Object} <code>{ get: function() {...}, set: function(val) {...} }</code>
+   * @returns {Object} <code>{ get: function(field) {...}, tags: function() {...} }</code>
    *
    * @example
    * var accessors = attrs.accessors();
@@ -197,19 +197,11 @@ class ArrayRepr {
         }
         return undefined
       },
-      set(field, val) {
-        const f = this.set.field_accessors[field]
-        if (f) {
-          return f.call(this, val)
-        }
-        return undefined
-      },
       tags() {
         return tags[this[0]] || []
       },
     }
     accessors.get.field_accessors = {}
-    accessors.set.field_accessors = {}
 
     // make a data structure as: { attr_name: [offset,offset,offset], }
     // that will be convenient for finding the location of the attr
@@ -232,22 +224,17 @@ class ArrayRepr {
     // GFF3 standard column fields that are always numeric
     const numericFields = new Set(['start', 'end', 'strand', 'phase', 'score'])
 
-    // use that to make precalculated get and set accessors for each field
+    // use that to make precalculated get accessors for each field
     Object.keys(indices).forEach(attrname => {
       const attrIndices = indices[attrname]
       const isNumeric = numericFields.has(attrname)
-      // get
-      accessors.get.field_accessors[attrname] = !attrIndices
-        ? function get() {
-            return undefined
-          }
-        : function get() {
-            const val = this[attrIndices[this[0]]]
-            if (isNumeric && typeof val === 'string') {
-              return +val
-            }
-            return val
-          }
+      accessors.get.field_accessors[attrname] = function get() {
+        const val = this[attrIndices[this[0]]]
+        if (isNumeric && typeof val === 'string') {
+          return +val
+        }
+        return val
+      }
     })
 
     return accessors
