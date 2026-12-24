@@ -136,10 +136,10 @@ export default class NCList {
     const result = new Array(numBins)
     result.fill(0)
     const binWidth = (to - from) / numBins
-    for await (const feat of this.iterate(from, to)) {
+    for await (const [feat] of this.iterate(from, to)) {
       const firstBin = Math.max(0, ((this.start(feat) - from) / binWidth) | 0)
       const lastBin = Math.min(
-        numBins,
+        numBins - 1,
         ((this.end(feat) - from) / binWidth) | 0,
       )
       for (let bin = firstBin; bin <= lastBin; bin += 1) {
