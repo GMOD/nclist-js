@@ -36,7 +36,10 @@ export default class LazyArray {
 
     const chunkreadFiles = []
     for (let chunk = firstChunk; chunk <= lastChunk; chunk += 1) {
-      chunkreadFiles.push(this.chunkCache.get(chunk))
+      const read = this.chunkCache.get(chunk)
+      // awaited in order below, which may be after it rejects or never
+      read.catch(() => undefined)
+      chunkreadFiles.push(read)
     }
     for (const elt of chunkreadFiles) {
       const [chunkNumber, chunkData] = await elt

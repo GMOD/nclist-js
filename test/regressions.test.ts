@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
 import NCListStore from '../src/index.ts'
+import LazyArray from '../src/lazy_array.ts'
 
 const encode = (json: unknown) => new TextEncoder().encode(JSON.stringify(json))
 
@@ -88,4 +89,49 @@ describe('feature densities counted from the features', () => {
 test('a failed read of a file with 404 in its name is an error', async () => {
   const store = makeStore({})
   await expect(store.getDataRoot('chr404')).rejects.toThrow('HTTP 500')
+})
+// vitest fails the run on an unhandled rejection
+const settle = () => new Promise(resolve => setTimeout(resolve, 20))
+
+test('a later chunk failing while an earlier one loads is caught', async () => {
+  const array = new LazyArray(
+    {
+      urlTemplate: '{Chunk}',
+      chunkSize: 1,
+      length: 2,
+      readFile: async (url: string) => {
+        if (url === '1') {
+          throw new Error('boom')
+        }
+        await settle()
+        return encode([1])
+      },
+    },
+    undefined,
+  )
+  await expect(Array.fromAsync(array.range(0, 1))).rejects.toThrow('boom')
+})
+
+test('stopping early leaves no unhandled chunk failure', async () => {
+  const store = makeStore({
+    'ctgA/trackData.json': {
+      ...trackData,
+      intervals: {
+        ...trackData.intervals,
+        nclist: [
+          [1, 0, 50, 1],
+          [0, 10, 20],
+        ],
+      },
+    },
+  })
+  for await (const feature of store.getFeatures({
+    refName: 'ctgA',
+    start: 0,
+    end: 100,
+  })) {
+    expect(feature.get('start')).toBe(10)
+    break
+  }
+  await settle()
 })

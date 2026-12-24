@@ -72,6 +72,8 @@ export default class NCList {
         const chunkItemsP = this.chunkCache
           .get(chunkNum)
           .then(item => [item, chunkNum])
+        // awaited after the loop, which may be after it rejects or never
+        chunkItemsP.catch(() => undefined)
         pendingPromises.push(chunkItemsP)
       } else {
         // this is just a regular feature
