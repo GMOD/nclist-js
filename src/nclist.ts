@@ -137,12 +137,16 @@ export default class NCList {
 
     const result = new Array(numBins)
     result.fill(0)
-    const binWidth = (to - from) / numBins
     for await (const [feat] of this.iterate(from, to)) {
-      const firstBin = Math.max(0, ((this.start(feat) - from) / binWidth) | 0)
+      // half-open, so a feature ending on a bin's edge is not in the bin after
+      // it, and one of zero length counts as its first base. Multiplied before
+      // dividing, since a bin width of 2.2 puts a start of 220 in bin 99
+      const start = this.start(feat) - from
+      const end = Math.max(this.end(feat) - from, start + 1)
+      const firstBin = Math.max(0, Math.floor((start * numBins) / (to - from)))
       const lastBin = Math.min(
         numBins - 1,
-        ((this.end(feat) - from) / binWidth) | 0,
+        Math.ceil((end * numBins) / (to - from)) - 1,
       )
       for (let bin = firstBin; bin <= lastBin; bin += 1) {
         result[bin] += 1

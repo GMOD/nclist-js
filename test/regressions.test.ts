@@ -61,7 +61,7 @@ describe('feature densities counted from the features', () => {
       end: 100,
       numBins: 10,
     })
-    expect(bins).toEqual([0, 1, 1, 0, 0, 0, 0, 0, 0, 1])
+    expect(bins).toEqual([0, 1, 0, 0, 0, 0, 0, 0, 0, 1])
   })
 
   test('a feature reaching past the region adds no extra bin', async () => {
@@ -73,6 +73,17 @@ describe('feature densities counted from the features', () => {
       numBins: 3,
     })
     expect(bins).toEqual([0, 0, 1])
+  })
+
+  test('a feature ending where the region starts is in no bin', async () => {
+    const store = makeStore({ 'ctgA/trackData.json': trackData })
+    const { bins } = await store.getRegionFeatureDensities({
+      refName: 'ctgA',
+      start: 20,
+      end: 60,
+      numBins: 4,
+    })
+    expect(bins).toEqual([0, 0, 0, 0])
   })
 
   test('a track without histograms', async () => {
@@ -105,8 +116,10 @@ test.each([
   ['a bare code', { code: 'ENOENT' }],
   ['a message', new Error('HTTP 404 fetching https://x.org/t.json')],
 ])('a missing file reported by %s reads as empty', async (_name, error) => {
+  // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors
+  const readFile = () => Promise.reject(error)
   await expect(
-    readJSON('t.json', () => Promise.reject(error), { defaultContent: [] }),
+    readJSON('t.json', readFile, { defaultContent: [] }),
   ).resolves.toEqual([])
 })
 // vitest fails the run on an unhandled rejection
