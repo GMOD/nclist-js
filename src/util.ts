@@ -8,11 +8,13 @@ export async function readJSON(url, readFile, options = {}) {
     const decoder = new TextDecoder('utf8')
     return JSON.parse(decoder.decode(str))
   } catch (error) {
+    // errors quote the URL, whose "404" says nothing about the status
+    const message = error.message.replaceAll(url, '')
     if (
       error.code === 'ENOENT' ||
       error.status === 404 ||
-      error.message.includes('404') ||
-      error.message.includes('ENOENT')
+      message.includes('404') ||
+      message.includes('ENOENT')
     ) {
       return defaultContent
     }

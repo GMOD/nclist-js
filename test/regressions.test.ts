@@ -85,3 +85,7 @@ describe('feature densities counted from the features', () => {
     expect(bins).toEqual([1, 1])
   })
 })
+test('a failed read of a file with 404 in its name is an error', async () => {
+  const store = makeStore({})
+  await expect(store.getDataRoot('chr404')).rejects.toThrow('HTTP 500')
+})
