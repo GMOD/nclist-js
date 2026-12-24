@@ -72,4 +72,16 @@ describe('feature densities counted from the features', () => {
     })
     expect(bins).toEqual([0, 0, 1])
   })
+
+  test('a track without histograms', async () => {
+    const { histograms, ...rest } = trackData
+    const store = makeStore({ 'ctgA/trackData.json': rest })
+    const { bins } = await store.getRegionFeatureDensities({
+      refName: 'ctgA',
+      start: 0,
+      end: 100,
+      numBins: 2,
+    })
+    expect(bins).toEqual([1, 1])
+  })
 })

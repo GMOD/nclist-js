@@ -148,7 +148,7 @@ export default class NCListStore {
     }
 
     // pick the relevant entry in our pre-calculated stats
-    const stats = data._histograms.stats || []
+    const stats = data._histograms?.stats || []
     const statEntry = stats.find(entry => entry.basesPerBin >= basesPerBin)
 
     // The histogramMeta array describes multiple levels of histogram detail,
@@ -163,15 +163,16 @@ export default class NCListStore {
     // 50,000 bases/bin, and we have server histograms at 20,000 and 2,000
     // bases/bin, then we should choose the 2,000 histogramMeta rather than the
     // 20,000)
-    let histogramMeta = data._histograms.meta[0]
-    for (const meta of data._histograms.meta) {
+    const metas = data._histograms?.meta || []
+    let histogramMeta = metas[0]
+    for (const meta of metas) {
       if (basesPerBin >= meta.basesPerBin) {
         histogramMeta = meta
       }
     }
 
     // number of bins in the server-supplied histogram for each current bin
-    let binRatio = basesPerBin / histogramMeta.basesPerBin
+    let binRatio = histogramMeta ? basesPerBin / histogramMeta.basesPerBin : 0
 
     // if the server-supplied histogram fits neatly into our requested
     if (binRatio > 0.9 && Math.abs(binRatio - Math.round(binRatio)) < 0.0001) {
