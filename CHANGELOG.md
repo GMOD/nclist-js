@@ -1,3 +1,23 @@
+## [3.0.16](https://github.com/GMOD/nclist-js/compare/v3.0.15...v3.0.16) (2026-12-26)
+
+### Chores
+
+- Drop persisted checkout credentials and the publish job's cache ([12d1634](https://github.com/GMOD/nclist-js/commit/12d1634a02ad9b2a8918d2b367c369e4a196f994))
+
+### Other Changes
+
+- Simplify README usage example with top-level await ([edbe3d9](https://github.com/GMOD/nclist-js/commit/edbe3d95c7553e52ca575f8fb5c266659491ea77))
+- Bump deps ([849f9a0](https://github.com/GMOD/nclist-js/commit/849f9a082ff22d28c5eb31b22cdc8db8bc3f7fe3))
+- Bump deps, drop unused dev deps and stale ignores ([017e248](https://github.com/GMOD/nclist-js/commit/017e24861304d6cd368814d4d423faf40e532563))
+- Apply eslint-plugin-import-x 4.18's import order ([9551ef0](https://github.com/GMOD/nclist-js/commit/9551ef00b7928a757c4f713810580d05989652f6))
+- Count each feature in its own bins when densities are computed from features, not all in the first ([d34c225](https://github.com/GMOD/nclist-js/commit/d34c225ad84bded7c4b3fa1d01524349d13a0040))
+- GetRegionFeatureDensities counts features on a track without histograms instead of throwing ([a831827](https://github.com/GMOD/nclist-js/commit/a831827b5b6f88819915cc33b7bee0dab7779ba0))
+- A failed read of a file with 404 in its URL is an error, not an empty file ([71929a5](https://github.com/GMOD/nclist-js/commit/71929a5bae52dd4b075ea62248fe59dd72b69848))
+- A chunk that fails before it is awaited, or is never awaited, no longer raises an unhandled rejection ([e40dacb](https://github.com/GMOD/nclist-js/commit/e40dacbfe7c2b45630265a9a15ea584816363f21))
+- Remove the set accessor that no feature is given, and a branch that cannot be taken ([d2eb186](https://github.com/GMOD/nclist-js/commit/d2eb1863ed04770f198fbcdabad48808c14b3a69))
+- A missing file is told from an error whose resolved URL holds a 404, whatever readFile rejects with ([d10f4cb](https://github.com/GMOD/nclist-js/commit/d10f4cb33c1c5d5db2ff1f95df2caafc5a0fd2ac))
+- A feature touching a bin's edge is counted only in the bins it covers ([85a4b5f](https://github.com/GMOD/nclist-js/commit/85a4b5f0da1972edf1b7b021be52445763e9adef))
+
 ## [3.0.15](https://github.com/GMOD/nclist-js/compare/v3.0.14...v3.0.15) (2026-10-09)
 
 ### Chores
