@@ -15,7 +15,10 @@ import { newURL, readJSON } from './util.ts'
  * @param {string} args.urlTemplate Template string for
  *  the root file of each reference sequence. The reference sequence
  *  name will be interpolated into this string where `{refseq}` appears.
- * @param {function} args.readFile function to use for reading remote from URLs.
+ * @param {function} args.readFile function that takes a URL and resolves to
+ *  the contents of the file.
+ * @param {number} [args.cacheSize=10] how many reference sequences' root files
+ *  to keep in memory.
  */
 export default class NCListStore {
   constructor({ baseUrl, urlTemplate, readFile, cacheSize = 10 }) {
@@ -110,14 +113,15 @@ export default class NCListStore {
   }
 
   /**
-   * fetch binned counts of feature coverage in the given region.
+   * Fetch binned counts of feature coverage in the given region. Pass either
+   * `numBins` or `basesPerBin`.
    *
    * @param {object} query
    * @param {string} query.refName reference sequence name
    * @param {number} query.start region start
    * @param {number} query.end region end
-   * @param {number} query.numBins number of bins desired in the feature counts
-   * @param {number} query.basesPerBin number of bp desired in each feature counting bin
+   * @param {number} [query.numBins] number of bins desired in the feature counts
+   * @param {number} [query.basesPerBin] number of bp desired in each feature counting bin
    * @returns {object} as:
    *    `{ bins: hist, stats: statEntry }`
    */

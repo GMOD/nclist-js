@@ -1,10 +1,17 @@
 # nclist-js
 
-Read legacy JBrowse 1 nested containment list JSON.
+Reads features from the nested containment list (NCList) JSON files that JBrowse
+1 used, such as those its `flatfile-to-json.pl` script writes.
 
 ![Build Status](https://img.shields.io/github/actions/workflow/status/GMOD/nclist-js/publish.yml?branch=main)
 [![Coverage Status](https://img.shields.io/codecov/c/github/GMOD/nclist-js/main.svg?style=flat-square)](https://codecov.io/gh/GMOD/nclist-js/branch/main)
 [![NPM version](https://img.shields.io/npm/v/@gmod/nclist.svg?logo=npm&style=flat-square)](https://npmjs.org/package/@gmod/nclist)
+
+## Install
+
+```sh
+npm install @gmod/nclist generic-filehandle2
+```
 
 ## Usage
 
@@ -50,6 +57,7 @@ are lazily read.
 - `args`
   **[object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object)**
   constructor args
+
   - `args.baseUrl`
     **[string](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)**
     base URL for resolving relative URLs
@@ -60,17 +68,22 @@ are lazily read.
     appears.
   - `args.readFile`
     **[function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)**
-    function to use for reading remote from URLs.
-  - `args.cacheSize` (optional, default `10`)
+    function that takes a URL and resolves to the contents of the file.
+  - `args.cacheSize`
+    **[number](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number)**
+    how many reference sequences' root files to keep in memory. (optional,
+    default `10`)
 
 #### getRegionFeatureDensities
 
-fetch binned counts of feature coverage in the given region.
+Fetch binned counts of feature coverage in the given region. Pass either
+`numBins` or `basesPerBin`.
 
 ##### Parameters
 
 - `query`
   **[object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object)**&#x20;
+
   - `query.refName`
     **[string](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)**
     reference sequence name
@@ -81,10 +94,10 @@ fetch binned counts of feature coverage in the given region.
     **[number](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number)**
     region end
   - `query.numBins`
-    **[number](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number)**
+    **[number](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number)?**
     number of bins desired in the feature counts
   - `query.basesPerBin`
-    **[number](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number)**
+    **[number](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number)?**
     number of bp desired in each feature counting bin
 
 Returns
@@ -100,6 +113,7 @@ yielding feature objects.
 
 - `args`
   **[object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object)**&#x20;
+
   - `args.refName`
     **[string](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)**
     reference sequence name
