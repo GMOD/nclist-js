@@ -4,7 +4,6 @@ Reads features from the nested containment list (NCList) JSON files that JBrowse
 1 used, such as those its `flatfile-to-json.pl` script writes.
 
 ![Build Status](https://img.shields.io/github/actions/workflow/status/GMOD/nclist-js/publish.yml?branch=main)
-[![Coverage Status](https://img.shields.io/codecov/c/github/GMOD/nclist-js/main.svg?style=flat-square)](https://codecov.io/gh/GMOD/nclist-js/branch/main)
 [![NPM version](https://img.shields.io/npm/v/@gmod/nclist.svg?logo=npm&style=flat-square)](https://npmjs.org/package/@gmod/nclist)
 
 ## Install
